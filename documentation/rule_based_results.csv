@@ -1,0 +1,2 @@
+Model,Accuracy,Precision,Recall,F1-Score,Threshold,Evaluated URLs
+Rule-Based,0.961086600902196,1.0,0.9381743718988738,0.9681011012231298,30,20173

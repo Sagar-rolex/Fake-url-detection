@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>URL Shield | Fake URL Detection</title>
+
+    <link rel="stylesheet" href="style.css?v=6">
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">🛡 URL SHIELD</div>
+
+        <nav class="nav-links">
+
+            <a href="#home">Home</a>
+            <a href="#scanner" id="scannerLink" hidden>URL Scanner</a>
+            <a href="#history" id="historyLink" hidden>Scan History</a>
+            <a href="#about">About</a>
+
+            <a href="#account" id="authLink">Log in</a>
+
+            <div class="account-actions" id="accountActions" hidden>
+                <span id="accountName" class="account-name"></span>
+                <button type="button" id="logoutButton" class="secondary-button">Log out</button>
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <!-- HOME -->
+
+        <section class="hero" id="home">
+
+            <span class="tag">SMART URL SECURITY</span>
+
+            <h1>Think Before You Click.</h1>
+
+            <p>
+                Analyze suspicious URLs using Rule-Based
+                and Decision Tree detection.
+            </p>
+
+        </section>
+
+
+        <!-- USER ACCOUNT -->
+
+        <section class="input-card auth-card" id="account">
+            <h2 id="authTitle">Log in to URL Shield</h2>
+            <p id="authDescription">Access the scanner and your personal scan history.</p>
+
+            <div class="auth-modes" role="group" aria-label="Account mode">
+                <button type="button" id="loginMode" class="auth-mode active" aria-pressed="true">Log in</button>
+                <button type="button" id="signupMode" class="auth-mode" aria-pressed="false">Sign up</button>
+            </div>
+
+            <form id="authForm" class="auth-form">
+                <label id="nameField" hidden>
+                    Full name
+                    <input type="text" id="authName" maxlength="100" autocomplete="name">
+                </label>
+                <label>
+                    Email address
+                    <input type="email" id="authEmail" maxlength="254" autocomplete="email" required>
+                </label>
+                <div class="auth-field">
+                    <label for="authPassword">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="authPassword" maxlength="128" autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" aria-controls="authPassword" aria-label="Show password" data-password-label="password" title="Show password">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <path class="password-eye-slash" d="m3 3 18 18"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="passwordHint" class="password-rules" hidden>
+                    <p>Password requirements</p>
+                    <ul>
+                        <li data-password-rule="length">At least 8 characters</li>
+                        <li data-password-rule="upper">Uppercase letter</li>
+                        <li data-password-rule="lower">Lowercase letter</li>
+                        <li data-password-rule="number">Number</li>
+                        <li data-password-rule="special">Special character</li>
+                    </ul>
+                </div>
+                <div class="auth-field" id="confirmField" hidden>
+                    <label for="confirmPassword">Confirm password</label>
+                    <div class="password-input">
+                        <input type="password" id="confirmPassword" maxlength="128" autocomplete="new-password">
+                        <button type="button" class="password-toggle" aria-controls="confirmPassword" aria-label="Show confirm password" data-password-label="confirm password" title="Show confirm password">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <path class="password-eye-slash" d="m3 3 18 18"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" id="authSubmit" disabled>Log in</button>
+            </form>
+            <p id="authMessage" role="status" aria-live="polite">Checking your session...</p>
+        </section>
+
+        <!-- URL SCANNER -->
+
+        <section class="input-card" id="scanner" hidden>
+
+            <h2>Check a URL</h2>
+
+            <p>Enter a website link to analyze its risk.</p>
+
+            <div class="input-group">
+
+                <input
+                    type="text"
+                    id="urlInput"
+                    placeholder="https://example.com"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+                <button
+                    id="scanButton"
+                    onclick="analyzeURL()">
+                    Analyze URL
+                </button>
+
+            </div>
+
+            <p id="message"></p>
+
+        </section>
+
+
+        <!-- DETECTION RESULTS -->
+
+        <section id="results" hidden>
+
+            <h2 class="section-title">Detection Results</h2>
+
+            <div class="result-grid">
+
+
+                <!-- RULE-BASED -->
+
+                <div class="result-card">
+
+                    <span class="tag">RULE-BASED</span>
+
+                    <h2 id="ruleResult"></h2>
+
+                    <p>Risk Score</p>
+
+                    <div class="score" id="riskScore"></div>
+
+                    <p id="riskLevel"></p>
+
+                    <h3>Detection Reasons</h3>
+
+                    <ul id="reasons"></ul>
+
+                </div>
+
+
+                <!-- DECISION TREE -->
+
+                <div class="result-card">
+
+                    <span class="tag">DECISION TREE</span>
+
+                    <h2 id="mlResult"></h2>
+
+                    <p>Model Confidence</p>
+
+                    <div class="score" id="confidence"></div>
+
+                    <p>
+                        Prediction using a trained
+                        Decision Tree classifier.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- FINAL RESULT -->
+
+            <div class="comparison-card">
+
+                <h3>Overall Assessment</h3>
+
+                <h2 id="finalResult"></h2>
+
+                <p id="finalRisk"></p>
+
+                <p id="voteSummary"></p>
+
+            </div>
+
+
+            <!-- SAFETY RECOMMENDATION -->
+
+            <div class="recommendation-card">
+
+                <h3>Safety Recommendation</h3>
+
+                <p id="recommendation"></p>
+
+            </div>
+
+
+            <!-- URL FEATURES -->
+
+            <details class="feature-section">
+
+                <summary>View Detailed URL Analysis</summary>
+
+                <p>
+                    URL characteristics used for
+                    Rule-Based detection.
+                </p>
+
+                <div
+                    class="feature-grid"
+                    id="featureGrid">
+                </div>
+
+            </details>
+
+        </section>
+
+
+        <!-- SCAN HISTORY -->
+
+        <section class="history-section" id="history" hidden>
+
+            <h2>Scan History</h2>
+
+            <p>Review the URLs you scanned with this account and their recorded assessments.</p>
+
+            <button onclick="loadHistory()">
+                Refresh History
+            </button>
+
+            <p id="historyMessage"></p>
+
+            <div class="history-table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>URL</th>
+                            <th>Rule-Based</th>
+                            <th>Decision Tree</th>
+                            <th>Overall Result</th>
+                            <th>Date & Time</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="about-section" id="about">
+
+            <h2>About URL Shield</h2>
+
+            <p>
+                URL Shield is a fake URL detection system
+                that compares two detection approaches
+                to identify potentially suspicious links.
+            </p>
+
+            <div class="result-grid">
+
+                <div class="result-card">
+
+                    <h3>Rule-Based</h3>
+
+                    <p>
+                        Uses predefined security rules
+                        and weighted risk scores.
+                    </p>
+
+                </div>
+
+                <div class="result-card">
+
+                    <h3>Decision Tree</h3>
+
+                    <p>
+                        Learns decision rules from
+                        labelled URL training data.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="safety-tips">
+
+                <h3>Stay Safe Online</h3>
+
+                <ul>
+
+                    <li>
+                        Verify unfamiliar website domains.
+                    </li>
+
+                    <li>
+                        Avoid suspicious links from
+                        unknown senders.
+                    </li>
+
+                    <li>
+                        Never share passwords or OTPs
+                        on unverified websites.
+                    </li>
+
+                    <li>
+                        HTTPS alone does not guarantee
+                        website safety.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <p class="disclaimer">
+
+            Disclaimer: URL Shield is an academic prototype.
+            Predictions and model confidence scores do not
+            guarantee website safety.
+
+        </p>
+
+    </main>
+
+    <footer>
+
+        <p>🛡 URL Shield | MCA Research Project</p>
+
+        <p>Think Before You Click.</p>
+
+    </footer>
+
+    <script src="script.js?v=6"></script>
+
+</body>
+
+</html>

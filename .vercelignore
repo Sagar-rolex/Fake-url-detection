@@ -1,0 +1,17 @@
+.env
+.env.*
+.venv/
+.vscode/
+.git/
+**/__pycache__/
+**/*.pyc
+**/.ipynb_checkpoints/
+**/*.ipynb
+dataset/
+random_forest/
+documentation/*.png
+documentation/*_predictions.csv
+documentation/random_forest_results.csv
+documentation/rf_*.csv
+documentation/three_model_comparison.csv
+compare_detectors.py

@@ -1,0 +1,10 @@
+URL,Baseline,Model 1,Model 2,Model 3
+google.com,Legitimate,Legitimate,Legitimate,Legitimate
+https://www.google.com,Legitimate,Legitimate,Legitimate,Legitimate
+https://www.google.com/?zx=1796368184907,Phishing,Phishing,Phishing,Phishing
+https://www.google.com/search?q=python,Phishing,Legitimate,Legitimate,Legitimate
+https://www.amazon.in,Legitimate,Legitimate,Legitimate,Legitimate
+https://www.youtube.com,Legitimate,Legitimate,Legitimate,Legitimate
+https://docs.python.org/3/library/,Phishing,Phishing,Phishing,Phishing
+https://github.com,Legitimate,Legitimate,Legitimate,Legitimate
+http://192.0.2.123/login123456789/verify.exe,Phishing,Phishing,Phishing,Phishing

@@ -1,0 +1,8 @@
+Flask
+Flask-Cors
+certifi
+joblib
+mysql-connector-python
+pandas
+python-dotenv
+scikit-learn==1.9.1

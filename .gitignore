@@ -1,0 +1,15 @@
+.env
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.vercel/
+.env.*
+!.env.example
+.vscode/
+
+# Raw URL datasets and per-URL predictions are downloaded or generated locally.
+dataset/*.csv
+!dataset/additional_legitimate_urls.csv
+!dataset/train_data.csv
+!dataset/test_data.csv
+documentation/*_predictions.csv
